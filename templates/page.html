@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Threat Intelligence Dashboard</title>
+
+    <!-- External Libraries -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Static CSS Link -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header>
+        <div>
+            <span>🛡️</span>
+            <h1>ThreatIntel Hub</h1>
+        </div>
+        <div>
+            <span id="socket-status"></span>
+            <span id="socket-status-text">Connecting...</span>
+        </div>
+    </header>
+
+    <section>
+        <div>
+            <h3>Total Processed Logs</h3>
+            <div id="total-logs-count">0</div>
+        </div>
+        <div>
+            <h3>Active Threats</h3>
+            <div id="total-threats-count">0</div>
+        </div>
+        <div>
+            <h3>Critical Alerts</h3>
+            <div id="critical-threats-count">0</div>
+        </div>
+        <div>
+            <h3>Blacklisted IPs</h3>
+            <div id="blacklisted-ips-count">0</div>
+        </div>
+    </section>
+
+    <div>
+        <main>
+            <section>
+                <div>
+                    <h2>⚠️ Real-Time Threat Alerts</h2>
+                    <button id="refresh-threats-btn">Refresh</button>
+                </div>
+                <div>
+                    <table id="threats-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Source IP</th>
+                                <th>Type</th>
+                                <th>Score</th>
+                                <th>Severity</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="threats-list">
+                            <tr><td colspan="6">No threat alerts detected yet.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <div>
+                    <h2>📜 Incoming Log Feed</h2>
+                    <span>LIVE</span>
+                </div>
+                <div id="log-feed">
+                    <div>Waiting for incoming logs...</div>
+                </div>
+            </section>
+        </main>
+
+        <aside>
+            <section>
+                <div>
+                    <h2>📈 Event Timeline</h2>
+                </div>
+                <div>
+                    <canvas id="timelineChart"></canvas>
+                </div>
+            </section>
+
+            <section>
+                <div>
+                    <h2>🔍 IP Intelligence & Control</h2>
+                </div>
+                <div>
+                    <div>
+                        <input type="text" id="ip-lookup-input" placeholder="Enter IP address...">
+                        <button id="lookup-ip-btn">Lookup</button>
+                    </div>
+                    <div id="ip-info-result"></div>
+
+                    <hr>
+
+                    <div>
+                        <input type="text" id="blacklist-ip-input" placeholder="IP to Blacklist">
+                        <input type="text" id="blacklist-reason-input" placeholder="Reason">
+                        <button id="blacklist-ip-btn">Blacklist IP</button>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div>
+                    <h2>🚨 Top Threat Sources</h2>
+                </div>
+                <ul id="top-sources-list">
+                    <li>No source data available</li>
+                </ul>
+            </section>
+        </aside>
+    </div>
+
+    <!-- Static JS Link -->
+    <script src="/static/script.js"></script>
+</body>
+</html>
